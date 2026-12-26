@@ -1,4 +1,4 @@
-name: QEMU for Kindle (iPhoneOS 1.1)
+name: QEMU for Kindle (iPhoneOS 1.1) 2
 on: workflow_dispatch
 
 jobs:
@@ -24,7 +24,7 @@ jobs:
           git clone -b ipod_touch_1g --depth 1 https://github.com/devos50/qemu
           mkdir qemu/build
           cd qemu/build
-          ../configure --target-list=arm-softmmu --static --disable-sdl --disable-capstone --disable-slirp --disable-pie --disable-werror --extra-ldflags='-Wl,--whole-archive -lcrypto -Wl,--no-whole-archive -ldl -lpthread'
+          ../configure --target-list=arm-softmmu --static --disable-sdl --disable-capstone --disable-slirp --disable-pie --disable-werror --extra-ldflags='-Wl,--whole-archive -lcrypto -Wl,--no-whole-archive -lz -ldl -lpthread' || { tail -n 60 config.log; exit 1; }
           make -j4
           cp "$(find . -name qemu-system-arm -type f | head -n1)" /root/
           EOF
